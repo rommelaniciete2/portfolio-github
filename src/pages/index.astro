@@ -1,0 +1,129 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { siteProfile } from "../config/site";
+import { getFeaturedProjects } from "../utils/projects";
+import { withBase } from "../utils/paths";
+
+const projects = await getCollection("projects");
+const featuredProjects = getFeaturedProjects(projects, 2);
+---
+
+<BaseLayout title="Portfolio" description={siteProfile.seo.homeDescription}>
+  <section class="section hero">
+    <div class="hero-grid">
+      <div class="surface-panel hero-panel hero-copy" data-reveal>
+        <div>
+          <p class="eyebrow">{siteProfile.hero.eyebrow}</p>
+          <h1 class="hero-title">{siteProfile.hero.headline}</h1>
+        </div>
+        <p>{siteProfile.hero.intro}</p>
+        <div class="availability-note">{siteProfile.hero.availabilityNote}</div>
+        <div class="button-row">
+          <a class="button button-primary" href={withBase(siteProfile.hero.primaryCta.href)}>
+            {siteProfile.hero.primaryCta.label}
+          </a>
+          <a class="button button-secondary" href={withBase(siteProfile.hero.secondaryCta.href)}>
+            {siteProfile.hero.secondaryCta.label}
+          </a>
+        </div>
+      </div>
+
+      <aside class="surface-panel stat-panel" data-reveal style="--delay: 120ms;">
+        <span class="panel-kicker">{siteProfile.location}</span>
+        <div class="stat-grid">
+          {
+            siteProfile.hero.stats.map((stat) => (
+              <div class="stat-card">
+                <span class="stat-value">{stat.value}</span>
+                <span class="stat-label">{stat.label}</span>
+              </div>
+            ))
+          }
+        </div>
+        <p class="muted-copy">{siteProfile.availability}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <SectionHeading
+      eyebrow="Featured projects"
+      title={siteProfile.home.featuredHeading}
+      intro={siteProfile.home.featuredIntro}
+    />
+    <div class="project-grid featured-grid">
+      {
+        featuredProjects.map((project, index) => (
+          <ProjectCard
+            project={project}
+            featured={true}
+            revealDelay={`${index * 120 + 100}ms`}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section split-grid">
+    <div class="surface-panel stacked-panel">
+      <SectionHeading
+        eyebrow="Experience"
+        title={siteProfile.home.experienceHeading}
+        intro={siteProfile.home.experienceIntro}
+      />
+      <ol class="timeline-list">
+        {
+          siteProfile.home.experiences.map((item, index) => (
+            <li class="timeline-item" data-reveal style={`--delay: ${index * 90}ms;`}>
+              <h3>{item.title}</h3>
+              <p class="item-meta">
+                {item.context} | {item.period}
+              </p>
+              <p>{item.summary}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="surface-panel stacked-panel">
+      <SectionHeading
+        eyebrow="Strengths"
+        title={siteProfile.home.skillsHeading}
+        intro={siteProfile.home.skillsIntro}
+      />
+      <div class="skill-grid">
+        {
+          siteProfile.home.skills.map((skill, index) => (
+            <article class="strength-card" data-reveal style={`--delay: ${index * 90}ms;`}>
+              <h3>{skill.title}</h3>
+              <p>{skill.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="surface-panel support-panel" data-reveal>
+      <p class="eyebrow">Next step</p>
+      <h2 class="page-title" style="font-size: clamp(2rem, 5vw, 3.5rem);">
+        Need a portfolio that reads fast and feels intentional?
+      </h2>
+      <p class="page-lead">
+        This starter is structured for quick personalization: update the profile copy in one
+        config file, swap project entries in the content collection, and deploy on GitHub Pages.
+      </p>
+      <div class="button-row">
+        <a class="button button-primary" href={withBase("/contact")}>Reach out</a>
+        <a class="button button-ghost" href={siteProfile.resumeUrl} target="_blank" rel="noreferrer">
+          View resume PDF
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

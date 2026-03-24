@@ -1,0 +1,24 @@
+---
+import { siteProfile } from "../config/site";
+
+const socialLinks = siteProfile.socialLinks;
+---
+
+<div class="contact-grid">
+  {
+    socialLinks.map((link) => (
+      <article class="contact-card" data-reveal>
+        <h3>{link.label}</h3>
+        <p>{link.description}</p>
+        <a
+          class="contact-link"
+          href={link.href}
+          target={link.external ? "_blank" : undefined}
+          rel={link.external ? "noreferrer" : undefined}
+        >
+          {link.external ? "Open link (external)" : "Send email"}
+        </a>
+      </article>
+    ))
+  }
+</div>

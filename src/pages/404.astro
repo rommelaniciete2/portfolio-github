@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils/paths";
+---
+
+<BaseLayout title="Page not found" description="The requested page could not be found.">
+  <section class="section not-found">
+    <div class="not-found-card surface-panel" data-reveal>
+      <p class="eyebrow">404</p>
+      <h1>That page is not part of the portfolio.</h1>
+      <p class="page-lead">
+        The route may have moved, or the link may be outdated. The homepage is the best place to
+        jump back in.
+      </p>
+      <div class="button-row" style="justify-content: center; margin-top: 1.5rem;">
+        <a class="button button-primary" href={withBase("/")}>Return home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

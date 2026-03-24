@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Pulse Dashboard project cover</title>
+  <desc id="desc">Abstract dashboard preview with cards, charts, and signal highlights.</desc>
+  <rect width="1200" height="900" fill="#eef1eb" />
+  <rect x="80" y="80" width="1040" height="740" rx="42" fill="#f8faf6" stroke="#151515" stroke-opacity=".08" />
+  <rect x="130" y="140" width="270" height="600" rx="26" fill="#151515" />
+  <rect x="450" y="140" width="590" height="160" rx="30" fill="#ffffff" />
+  <rect x="500" y="190" width="250" height="24" rx="12" fill="#151515" />
+  <rect x="500" y="230" width="400" height="16" rx="8" fill="#151515" fill-opacity=".2" />
+  <circle cx="955" cy="220" r="52" fill="#d95d39" fill-opacity=".9" />
+  <rect x="450" y="340" width="280" height="190" rx="28" fill="#ffffff" />
+  <rect x="760" y="340" width="280" height="190" rx="28" fill="#ffffff" />
+  <rect x="450" y="570" width="590" height="170" rx="28" fill="#1f6f6d" fill-opacity=".16" />
+  <path d="M525 690c40-120 120-150 165-110 55 49 100-18 180-90" fill="none" stroke="#1f6f6d" stroke-width="18" stroke-linecap="round" />
+  <rect x="180" y="210" width="170" height="18" rx="9" fill="#ffffff" fill-opacity=".85" />
+  <rect x="180" y="248" width="130" height="14" rx="7" fill="#ffffff" fill-opacity=".4" />
+  <rect x="180" y="320" width="170" height="18" rx="9" fill="#ffffff" fill-opacity=".85" />
+  <rect x="180" y="358" width="130" height="14" rx="7" fill="#ffffff" fill-opacity=".4" />
+</svg>

@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { siteProfile } from "../config/site";
+
+const { about } = siteProfile;
+---
+
+<BaseLayout title="About" description={siteProfile.seo.aboutDescription}>
+  <section class="section page-intro">
+    <p class="eyebrow">About</p>
+    <h1 class="page-title" data-reveal>{about.introHeading}</h1>
+    <p class="page-lead" data-reveal style="--delay: 90ms;">
+      {siteProfile.location}. {siteProfile.availability}
+    </p>
+  </section>
+
+  <section class="section about-grid">
+    <div class="surface-panel narrative-panel" data-reveal>
+      <SectionHeading
+        eyebrow="Working style"
+        title="Clear thinking in the UI, the codebase, and the handoff."
+      />
+      {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+
+    <div class="surface-panel stacked-panel">
+      <SectionHeading eyebrow="Strengths" title="What teammates usually notice" />
+      <div class="strength-grid">
+        {
+          about.strengths.map((strength, index) => (
+            <article class="strength-card" data-reveal style={`--delay: ${index * 90}ms;`}>
+              <h3>{strength.title}</h3>
+              <p>{strength.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section split-grid">
+    <div class="surface-panel stacked-panel">
+      <SectionHeading
+        eyebrow="Principles"
+        title="A few defaults I do not like compromising on"
+      />
+      <ul class="principles-list">
+        {
+          about.principles.map((principle, index) => (
+            <li data-reveal style={`--delay: ${index * 80}ms;`}>{principle}</li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="surface-panel support-panel" data-reveal>
+      <p class="eyebrow">Resume</p>
+      <h2 class="page-title" style="font-size: clamp(2rem, 4vw, 3rem);">
+        A quick profile summary is ready as a PDF too.
+      </h2>
+      <p class="page-lead">
+        The current link is a working placeholder so the site stays fully static. Replace it with
+        your own resume file when you are ready.
+      </p>
+      <div class="button-row">
+        <a class="button button-primary" href={siteProfile.resumeUrl} target="_blank" rel="noreferrer">
+          Open resume PDF
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

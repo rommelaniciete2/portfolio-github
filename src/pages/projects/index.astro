@@ -1,0 +1,30 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { siteProfile } from "../../config/site";
+import { sortProjects } from "../../utils/projects";
+
+const projects = sortProjects(await getCollection("projects"));
+---
+
+<BaseLayout title="Projects" description={siteProfile.seo.projectsDescription}>
+  <section class="section page-intro">
+    <p class="eyebrow">Projects</p>
+    <h1 class="page-title" data-reveal>Case studies built to scan quickly and read deeply.</h1>
+    <p class="page-lead" data-reveal style="--delay: 90ms;">
+      Each entry keeps the summary recruiter-friendly on the index page, with a dedicated detail
+      page for the fuller story.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="project-grid">
+      {
+        projects.map((project, index) => (
+          <ProjectCard project={project} revealDelay={`${index * 100}ms`} />
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

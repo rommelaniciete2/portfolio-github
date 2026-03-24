@@ -1,0 +1,111 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { sortProjects } from "../../utils/projects";
+import { withBase } from "../../utils/paths";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+
+  return projects.map((project) => ({
+    params: { slug: project.data.slug },
+    props: { project }
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const relatedProjects = sortProjects(
+  (await getCollection("projects")).filter(
+    (entry) => entry.data.slug !== project.data.slug
+  )
+).slice(0, 2);
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary}>
+  <section class="section page-intro">
+    <p class="eyebrow">Project detail</p>
+    <h1 class="page-title" data-reveal>{project.data.title}</h1>
+    <p class="page-lead" data-reveal style="--delay: 90ms;">
+      {project.data.tagline}
+    </p>
+  </section>
+
+  <section class="section project-hero">
+    <div class="project-hero-copy">
+      <div class="surface-panel stacked-panel" data-reveal>
+        <p class="eyebrow">Overview</p>
+        <p class="page-lead">{project.data.summary}</p>
+        <dl class="detail-list">
+          <dt>Role</dt>
+          <dd>{project.data.role}</dd>
+          <dt>Period</dt>
+          <dd>{project.data.period}</dd>
+          <dt>Stack</dt>
+          <dd>{project.data.stack.join(", ")}</dd>
+        </dl>
+        <div class="button-row">
+          {project.data.links.map((link) => (
+            <a
+              class="button button-secondary"
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <a class="inline-link" href={withBase("/projects")} data-reveal style="--delay: 120ms;">
+        Back to all projects
+      </a>
+    </div>
+
+    <div class="project-image-frame surface-panel" data-reveal style="--delay: 150ms;">
+      <Image src={project.data.coverImage} alt={`Cover art for ${project.data.title}`} />
+    </div>
+  </section>
+
+  <section class="section project-content-grid">
+    <article class="markdown-card surface-panel" data-reveal>
+      <div class="markdown-content">
+        <Content />
+      </div>
+    </article>
+
+    <aside class="project-sidebar">
+      <div class="sidebar-card surface-panel" data-reveal style="--delay: 90ms;">
+        <h3>Why it matters</h3>
+        <p>
+          The detail page format is meant to show not only what shipped, but the judgment behind
+          the choices: structure, clarity, and how the work translates to business value.
+        </p>
+      </div>
+      <div class="sidebar-card surface-panel" data-reveal style="--delay: 160ms;">
+        <h3>Signals for reviewers</h3>
+        <p>
+          Look for how the summary, stack, and long-form notes stay aligned. The structure is ready
+          for swapping in real screenshots, metrics, and launch links later.
+        </p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="section-heading" data-reveal>
+      <p class="eyebrow">More work</p>
+      <h2>Other projects in the collection</h2>
+    </div>
+    <div class="project-grid featured-grid">
+      {relatedProjects.map((entry, index) => <ProjectCard project={entry} revealDelay={`${index * 100}ms`} />)}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactLinks from "../components/ContactLinks.astro";
+import { siteProfile } from "../config/site";
+
+const { contact } = siteProfile;
+---
+
+<BaseLayout title="Contact" description={siteProfile.seo.contactDescription}>
+  <section class="section page-intro">
+    <p class="eyebrow">Contact</p>
+    <h1 class="page-title" data-reveal>{contact.heading}</h1>
+    <p class="page-lead" data-reveal style="--delay: 90ms;">
+      {contact.intro}
+    </p>
+  </section>
+
+  <section class="section split-grid">
+    <div class="surface-panel support-panel" data-reveal>
+      <p class="eyebrow">Availability</p>
+      <h2 class="page-title" style="font-size: clamp(2rem, 4vw, 3rem);">
+        {contact.availability}
+      </h2>
+      <p class="page-lead">{contact.responseTime}</p>
+      <dl class="detail-list">
+        <dt>Email</dt>
+        <dd>{siteProfile.email}</dd>
+        <dt>Location</dt>
+        <dd>{siteProfile.location}</dd>
+        <dt>Resume</dt>
+        <dd>Linked externally as a static PDF placeholder.</dd>
+      </dl>
+    </div>
+
+    <div class="surface-panel stacked-panel">
+      <p class="eyebrow">Outbound only</p>
+      <h2 style="margin-top: 0; font-family: var(--font-serif); font-size: clamp(1.9rem, 4vw, 3rem);">
+        No backend form required.
+      </h2>
+      <p class="page-lead">
+        This keeps the site simple to deploy on GitHub Pages while still making outreach obvious.
+      </p>
+      <ContactLinks />
+    </div>
+  </section>
+</BaseLayout>

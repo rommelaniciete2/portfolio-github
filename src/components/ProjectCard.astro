@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { withBase } from "../utils/paths";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  featured?: boolean;
+  revealDelay?: string;
+}
+
+const {
+  project,
+  featured = false,
+  revealDelay = "0ms"
+} = Astro.props;
+
+const detailHref = withBase(`/projects/${project.data.slug}`);
+---
+
+<article
+  class:list={["project-card", featured && "project-card-featured"]}
+  data-reveal
+  style={`--delay: ${revealDelay};`}
+>
+  <a class="project-card-media" href={detailHref}>
+    <Image src={project.data.coverImage} alt={`Cover art for ${project.data.title}`} loading="lazy" />
+  </a>
+
+  <div class="project-card-copy">
+    <div class="project-meta">
+      <span>{project.data.role}</span>
+      <span>{project.data.period}</span>
+      {project.data.featured && <span>Featured</span>}
+    </div>
+
+    <div>
+      <h3 class="project-title">
+        <a href={detailHref}>{project.data.title}</a>
+      </h3>
+      <p class="project-summary">{project.data.tagline}</p>
+    </div>
+
+    <p class="project-summary">{project.data.summary}</p>
+
+    <ul class="tag-list" aria-label={`${project.data.title} stack`}>
+      {project.data.stack.map((item) => <li class="tag">{item}</li>)}
+    </ul>
+
+    <div class="button-row">
+      <a class="button button-ghost" href={detailHref}>
+        Read case study
+      </a>
+      {
+        project.data.links.map((link) => (
+          <a
+            class="inline-link"
+            href={link.href}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {link.label} (external)
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</article>

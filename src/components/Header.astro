@@ -1,0 +1,56 @@
+---
+import { siteProfile } from "../config/site";
+import { isActivePath, withBase } from "../utils/paths";
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="shell header-shell">
+    <a class="brand" href={withBase("/")}>
+      <span class="brand-mark">{siteProfile.shortName}</span>
+      <span class="brand-copy">
+        <span class="brand-name">{siteProfile.name}</span>
+        <span class="brand-role">{siteProfile.title}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="nav-list">
+        {
+          siteProfile.nav.map((item) => {
+            const active = isActivePath(currentPath, item.href);
+
+            return (
+              <li>
+                <a
+                  class:list={["nav-link", active && "nav-link-active"]}
+                  href={withBase(item.href)}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <span class="header-note">{siteProfile.location}</span>
+      <a
+        class="button button-secondary"
+        href={siteProfile.resumeUrl}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Resume PDF
+      </a>
+    </div>
+  </div>
+</header>
